@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Adagard: same visual language as nivakaran.dev (warm paper, ink type, hairline rules,
+   pill buttons, masked headings, script accent). Accent is the logo teal, not ember. */
+@theme {
+  --color-void: #f6f4ee;
+  --color-base: #faf9f4;
+  --color-raised: #ffffff;
+  --color-line: #e5e3dd;
+  --color-fg: #0b0b0b;
+  --color-fg-dim: #2a2a2a;
+  --color-fg-muted: #6b6b6b;
+  --color-accent: #17707a;
+  --color-accent-hover: #125b63;
+  --color-accent-glow: #4fc3cf;
+  --color-live: #15803d;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-script: var(--font-caveat);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-void);
+  color: var(--color-fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+* { border-color: var(--color-line); }
+a, button { cursor: pointer; }
+::selection { background: color-mix(in srgb, var(--color-accent-glow) 40%, transparent); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+
+@utility label {
+  font-family: var(--font-mono), monospace; text-transform: uppercase;
+  letter-spacing: .12em; font-size: .75rem; color: var(--color-fg-muted);
+}
+@utility script {
+  font-family: var(--font-script), cursive; font-weight: 600; letter-spacing: 0; color: var(--color-accent);
+}
+@utility section-rule { border-top: 1px solid var(--color-line); }
+@utility feature-dark {
+  background: linear-gradient(135deg, #050e15, #0c1f24 55%, #0f3a40); color: #faf9f4;
+}
+@utility feature-light {
+  background: linear-gradient(160deg, #ffffff, #e9f4f5 70%, #d6ecee);
+}
+@utility bento {
+  background: var(--color-raised); border: 1px solid var(--color-line); border-radius: 1.5rem;
+  transition: border-color 200ms var(--ease-out-soft), transform 220ms var(--ease-out-soft);
+}
+
+@keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes drift {
+  0%, 100% { transform: translate3d(0,0,0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(var(--dx, 8px), var(--dy, -14px), 0) rotate(calc(var(--r, 0deg) + 2deg)); }
+}
+@keyframes pulse-soft { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes text-shine { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+
+.animate-hero-in { animation: hero-in .8s var(--ease-out-soft) both; }
+.animate-rise { display: block; animation: rise .9s var(--ease-out-soft) both; }
+.animate-drift { animation: drift 7s ease-in-out infinite; will-change: transform; }
+.animate-pulse-glow { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+.mask-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+
+.text-shine {
+  background: linear-gradient(110deg, var(--color-accent) 0%, var(--color-accent) 35%, var(--color-accent-glow) 50%, var(--color-accent) 65%, var(--color-accent) 100%);
+  background-size: 200% auto; background-position: 200% center;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: text-shine 6s linear infinite;
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; gap: 2.5rem; animation: marquee var(--marquee-duration, 40s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease-out-soft), transform .8s var(--ease-out-soft); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
 }
