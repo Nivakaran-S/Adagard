@@ -44,7 +44,7 @@ export default function Hero() {
           <div className="animate-hero-in relative mx-auto w-full max-w-md lg:max-w-none" style={{ animationDelay: "0.3s" }}>
             <div className="feature-light relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line">
               <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(70% 55% at 50% 78%, rgba(79,195,207,0.45), transparent 70%)" }} />
-              <Image src="/adagard-logo-6.png" alt="Adagard logo" fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain p-8" />
+              <Image src="/adagard-logo-8.svg" alt="Adagard logo" fill unoptimized priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain p-8" />
             </div>
             {chips.map((c) => (
               <span key={c.label} aria-hidden style={c.s as React.CSSProperties}

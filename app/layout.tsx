@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 
@@ -14,9 +14,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE = "https://adagard.com";
+const DESC = "Adagard builds continuous monitoring for independent living, with calm, useful alerts for the families and carers of people living independently.";
+
 export const metadata: Metadata = {
-  title: "Adagard",
-  description: "Adagard builds continuous monitoring for independent living, with calm, useful alerts for the people who care.",
+  metadataBase: new URL(SITE),
+  title: { default: "Adagard | Calm monitoring for independent living", template: "%s | Adagard" },
+  description: DESC,
+  applicationName: "Adagard",
+  keywords: ["independent living", "elderly care monitoring", "carer alerts", "family alerts", "aging in place", "Adagard"],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  openGraph: { type: "website", url: SITE, siteName: "Adagard", title: "Adagard | Calm monitoring for independent living", description: DESC, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: "Adagard | Calm monitoring for independent living", description: DESC },
+};
+
+export const viewport: Viewport = { themeColor: "#0b0b0f", width: "device-width", initialScale: 1 };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Adagard", url: SITE, logo: `${SITE}/adagard-logo-8.svg`, email: "contact@adagard.com", slogan: "Sense the unseen" },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Adagard", description: DESC, publisher: { "@id": `${SITE}/#org` }, inLanguage: "en" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        {children}
+      </body>
     </html>
   );
 }

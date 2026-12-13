@@ -16,7 +16,7 @@ export default function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 border-b px-5 backdrop-blur-md transition-all duration-500 sm:px-10 ${scrolled ? "border-line bg-void/90 py-2" : "border-transparent bg-void/60 py-3"}`}>
       <nav aria-label="Primary" className="mx-auto flex w-full max-w-[1320px] items-center justify-between">
         <a href="#hero" aria-label="Adagard home" className="inline-flex items-center">
-          <Image src="/adagard-logo-6.png" alt="Adagard" width={3000} height={1970} sizes="120px" priority className="h-11 w-auto" />
+          <Image src="/adagard-logo-8.svg" alt="Adagard" width={4100} height={2635} unoptimized sizes="120px" priority className="h-11 w-auto" />
         </a>
         <ul className="hidden items-center gap-8 md:flex">
           {links.map(([t, h]) => (

@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const explore = [["Why", "#problem"], ["Approach", "#approach"], ["What's next", "#next"]];
-const company = [["Join the waitlist", "#waitlist"], ["adagard.com", "https://adagard.com"]];
+const company = [["Join the waitlist", "#waitlist"], ["adagard.com", "https://adagard.com"], ["contact@adagard.com", "mailto:contact@adagard.com"]];
 
 export default function Footer() {
   return (
@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1320px]">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Image src="/adagard-logo-6.png" alt="Adagard" width={3000} height={1970} sizes="160px" className="h-16 w-auto" />
+            <Image src="/adagard-logo-8.svg" alt="Adagard" width={4100} height={2635} unoptimized sizes="160px" className="h-16 w-auto" />
             <p className="mt-6 max-w-sm text-fg-dim">
               Calm, useful alerts for the families and carers of people living independently.
             </p>
