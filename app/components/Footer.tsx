@@ -9,13 +9,14 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1320px]">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Image src="/adagard-logo-8.svg" alt="Adagard" width={4100} height={2635} unoptimized sizes="160px" className="h-16 w-auto" />
+            <Image src="/adagard-logo.png" alt="Adagard" width={1600} height={1028} sizes="160px" className="h-16 w-auto" />
             <p className="mt-6 max-w-sm text-fg-dim">
               Calm, useful alerts for the families and carers of people living independently.
             </p>
             <a href="#waitlist" className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent-hover">
               Join the waitlist →
             </a>
+            <p className="mt-4 text-sm text-fg-dim">Contact: <a href="mailto:contact@adagard.com" className="text-accent underline underline-offset-4 hover:text-accent-hover">contact@adagard.com</a></p>
           </div>
           <FooterList title="Explore" items={explore} />
           <FooterList title="Company" items={company} />

@@ -14,7 +14,7 @@ export default function Waitlist() {
         </h2>
         <Reveal delay={120}>
           <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-            <p className="max-w-lg text-[clamp(1.05rem,1.5vw,1.3rem)] leading-snug text-fg-dim">Leave your email and we&apos;ll be in touch. No spam.</p>
+            <p className="max-w-lg text-[clamp(1.05rem,1.5vw,1.3rem)] leading-snug text-fg-dim">Leave your email and we&apos;ll be in touch. No spam. Questions? Write to <a href="mailto:contact@adagard.com" className="text-accent underline underline-offset-4 hover:text-accent-hover">contact@adagard.com</a>.</p>
             {done ? (
               <p role="status" className="label text-accent">Thanks, we&apos;ve noted your interest.</p>
             ) : (

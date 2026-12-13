@@ -29,12 +29,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Adagard | Calm monitoring for independent living", description: DESC },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0b0f", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f6f4ee", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Adagard", url: SITE, logo: `${SITE}/adagard-logo-8.svg`, email: "contact@adagard.com", slogan: "Sense the unseen" },
+    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Adagard", url: SITE, logo: `${SITE}/adagard-logo.png`, email: "contact@adagard.com", contactPoint: { "@type": "ContactPoint", email: "contact@adagard.com", contactType: "customer support", availableLanguage: "en" }, slogan: "Sense the unseen" },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Adagard", description: DESC, publisher: { "@id": `${SITE}/#org` }, inLanguage: "en" },
   ],
 };
