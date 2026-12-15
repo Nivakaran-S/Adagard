@@ -1,4 +1,5 @@
 "use client";
+import { reducedMotion } from "./motion";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 
 /** Each line rises out of its own overflow mask. `immediate` = CSS rise on load; otherwise on scroll into view. */
@@ -6,7 +7,7 @@ export default function MaskReveal({ lines, immediate = false, stagger = 90, cla
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const root = ref.current;
-    if (!root || immediate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || immediate || reducedMotion()) return;
     if (root.getBoundingClientRect().top < innerHeight * 0.9) return;
     const els = [...root.querySelectorAll<HTMLElement>("[data-line]")];
     els.forEach((el) => (el.style.transform = "translateY(108%)"));

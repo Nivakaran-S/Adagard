@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
+import { industries, services } from "./content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://adagard.com", changeFrequency: "monthly", priority: 1 }];
+  const paths = ["", "/services", "/industries", "/about", "/contact", ...services.map((s) => `/services/${s.id}`), ...industries.map((i) => `/industries/${i.id}`)];
+  return paths.map((p) => ({ url: `https://adagard.com${p}`, changeFrequency: "monthly" }));
 }

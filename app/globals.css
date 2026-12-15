@@ -22,6 +22,7 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html.lenis { scroll-behavior: auto; }
 html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background: var(--color-void);
@@ -30,7 +31,8 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-* { border-color: var(--color-line); }
+/* layered so border-* utilities can override it */
+@layer base { * { border-color: var(--color-line); } }
 a, button { cursor: pointer; }
 ::selection { background: color-mix(in srgb, var(--color-accent-glow) 40%, transparent); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
@@ -42,6 +44,11 @@ a, button { cursor: pointer; }
 @utility script {
   font-family: var(--font-script), cursive; font-weight: 600; letter-spacing: 0; color: var(--color-accent);
 }
+@utility emph {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  font-style: italic; font-weight: 500; letter-spacing: -0.02em; color: var(--color-accent); padding: 0 .06em;
+  background: linear-gradient(transparent 84%, color-mix(in srgb, var(--color-accent-glow) 55%, transparent) 84% 93%, transparent 93%);
+}
 @utility section-rule { border-top: 1px solid var(--color-line); }
 @utility feature-dark {
   background: linear-gradient(135deg, #050e15, #0c1f24 55%, #0f3a40); color: #faf9f4;
@@ -51,7 +58,7 @@ a, button { cursor: pointer; }
 }
 @utility bento {
   background: var(--color-raised); border: 1px solid var(--color-line); border-radius: 1.5rem;
-  transition: border-color 200ms var(--ease-out-soft), transform 220ms var(--ease-out-soft);
+  transition: border-color 200ms var(--ease-out-soft), transform 220ms var(--ease-out-soft), translate 220ms var(--ease-out-soft);
 }
 
 @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -89,8 +96,35 @@ a, button { cursor: pointer; }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease-out-soft), transform .8s var(--ease-out-soft); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; }
-  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) { html:not([data-motion="on"]) & { @slot; } }
 }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  }
+}
+
+section.section-rule { position: relative; }
+section.section-rule::before, section.section-rule::after {
+  content: "+"; position: absolute; top: -.35rem; font: .7rem/1 var(--font-mono), monospace; color: var(--color-accent);
+}
+section.section-rule::before { left: 1rem; }
+section.section-rule::after { right: 1rem; }
+
+@keyframes col-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.tech-mask { -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+.tech-col { animation: col-up 18s linear infinite; align-self: start; }
+.tech-col-down { animation-direction: reverse; }
+.tech-mask:hover .tech-col { animation-play-state: paused; }
+
+/* everything card-like or clickable shows the hand */
+.bento, summary, select, input[type="date"], input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+.bento:hover { border-color: var(--color-fg); translate: 0 -2px; }
+
+/* handwritten section label that writes itself in */
+.kicker { display: inline-block; font-size: 1.6rem; line-height: 1.2; }
+.reveal.is-visible .kicker { animation: write-in .9s cubic-bezier(.3,.7,.3,1) .2s both; }
+@keyframes write-in { from { clip-path: inset(-20% 100% -20% -6%); } to { clip-path: inset(-20% -6%); } }

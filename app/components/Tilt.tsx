@@ -1,10 +1,11 @@
 "use client";
+import { reducedMotion } from "./motion";
 import { useRef, type ReactNode } from "react";
 
 /** Card leans toward the cursor. Mouse only; touch and reduced-motion get a plain div. */
 export default function Tilt({ children, className = "", max = 4 }: { children: ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const ok = () => matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ok = () => matchMedia("(pointer: fine)").matches && !reducedMotion();
   const move = (e: React.PointerEvent) => {
     const el = ref.current; if (!el || !ok()) return;
     const r = el.getBoundingClientRect();

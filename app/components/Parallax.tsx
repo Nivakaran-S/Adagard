@@ -1,4 +1,5 @@
 "use client";
+import { reducedMotion } from "./motion";
 import { useEffect, useRef, type ReactNode } from "react";
 
 /** Drifts at most `distance` px (max 24) as the element crosses the viewport; transform-only. */
@@ -6,7 +7,7 @@ export default function Parallax({ children, distance = 24, className = "" }: { 
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reducedMotion()) return;
     const travel = Math.min(Math.abs(distance), 24);
     let raf = 0;
     const update = () => {
